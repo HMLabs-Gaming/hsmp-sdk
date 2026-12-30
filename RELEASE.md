@@ -1,9 +1,15 @@
-# Release review
+# Publishing a release
 
-Check the package name `@hmlabs-gaming/hsmp-sdk`, the release version and the maintainer's approval for distribution of generated declarations.
+## Prepare the version
 
-Run npm ci, npm run typecheck, npm test, npm run build and npm run package:check. Review the archive contents, version, changelog, license and dependency lockfile.
+1. Update the changelog and run `npm version patch --no-git-tag-version` (or use `minor` or `major`). This updates both package files.
+2. Run `npm ci`, `npm run typecheck`, `npm test`, `npm run build` and `npm run package:check`. Review the archive and commit and push the changes.
+3. Publish a stable GitHub Release from that commit. For package version `0.3.2`, use tag `v0.3.2` or `0.3.2`. Drafts, pre-releases and tag pushes alone do not publish to npm.
 
-For a future trusted publisher, register the exact repository and approved workflow filename in npm. Use a protected GitHub environment, a GitHub-hosted runner, a current supported Node and npm CLI, read-only repository permissions and OIDC id-token write permission exclusively for the publishing job. Validate provenance and approval gates before enabling it. Keep registry tokens out of the workflow. No publishing job is configured.
+## Automatic publication
+
+The [publish workflow](./.github/workflows/publish.yml) checks the package name and tag before installing dependencies. A mismatch fails the verification job and skips publishing. A matching release runs the checks and passes the tested archive to a separate publishing job. Only this job receives OIDC permission. It publishes to `latest` with no stored npm token.
+
+The npm trusted publisher must reference `HMLabs-Gaming/hsmp-sdk` and `publish.yml` with permission for `npm publish`. Only trusted maintainers should publish releases. Check the Actions run and use `npm view @hmlabs-gaming/hsmp-sdk version --prefer-online` to confirm availability. npm may take a few minutes to process a version. Never reuse an already published version.
 
 See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
