@@ -7,7 +7,7 @@ sidebar:
 
 # hsmp-sdk
 
-**HugoSMP SDK von HMLabs** brings HugoSMP's Data API, HugoAuth, HugoPay and HugoAFK to Node.js. HMLabs Gaming maintains this unofficial community SDK independently of HugoSMP. The package is `@hmlabs-gaming/hsmp-sdk`.
+**HugoSMP SDK by HMLabs** brings HugoSMP's Data API, HugoAuth, HugoPay and HugoAFK to Node.js. HMLabs Gaming maintains this unofficial community SDK independently of HugoSMP. The package is `@hmlabs-gaming/hsmp-sdk`.
 
 ## Start here
 

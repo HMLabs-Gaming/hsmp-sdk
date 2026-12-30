@@ -1,6 +1,6 @@
 # hsmp-sdk
 
-**HugoSMP SDK von HMLabs** — an unofficial, independent TypeScript SDK by HMLabs Gaming for Node.js 22+ and ESM. It supports market data, catalog, server status, news, HugoAuth, connections, events, HugoPay and HugoAFK.
+**HugoSMP SDK by HMLabs** is an unofficial, independent TypeScript SDK for Node.js 22+ and ESM. It supports market data, catalog, server status, news, HugoAuth, connections, events, HugoPay and HugoAFK.
 
 ## Installation
 

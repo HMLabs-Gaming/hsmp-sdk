@@ -1,7 +1,7 @@
 {
   "name": "@hmlabs-gaming/hsmp-sdk",
-  "version": "0.3.0",
-  "description": "HugoSMP SDK von HMLabs — unofficial TypeScript client for Data, HugoAuth, HugoPay and HugoAFK",
+  "version": "0.3.1",
+  "description": "HugoSMP SDK by HMLabs — unofficial TypeScript client for Data, HugoAuth, HugoPay and HugoAFK",
   "homepage": "https://github.com/HMLabs-Gaming/hsmp-sdk#readme",
   "bugs": "https://github.com/HMLabs-Gaming/hsmp-sdk/issues",
   "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
