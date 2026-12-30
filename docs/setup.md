@@ -33,13 +33,13 @@ npm pack
 Set `HUGOSMP_TEST_READ_KEY` in your server environment. See [Secrets and permissions](./secrets.md). Save this as `price.mts`.
 
 ```ts
-import { HugoSMP } from "@hmlabs-gaming/hsmp-sdk"
+import { HugoSMP } from "@hmlabs-gaming/hsmp-sdk";
 
-const apiKey = process.env.HUGOSMP_TEST_READ_KEY
-if (!apiKey) throw new Error("Missing test read key")
-const sdk = new HugoSMP({ apiKey, mode: "test" })
-const item = await sdk.market.getItem("sample-apple")
-console.log(item.id, item.price)
+const apiKey = process.env.HUGOSMP_TEST_READ_KEY;
+if (!apiKey) throw new Error("Missing test read key");
+const sdk = new HugoSMP({ apiKey, mode: "test" });
+const item = await sdk.market.getItem("sample-apple");
+console.log(item.id, item.price);
 ```
 
 ```sh

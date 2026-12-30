@@ -9,16 +9,16 @@ sidebar:
 
 All SDK errors extend `HugoError`. Catch both synchronous validation errors and asynchronous failures around the call.
 
-| Class | Meaning |
-| --- | --- |
-| `HugoError` | Invalid local configuration or input |
-| `HttpError` | HTTP status, optional provider code and rate metadata |
-| `RateLimitError` | HTTP 429, a subclass of HttpError |
-| `NetworkError` | Transport failure |
-| `ResponseError` | Invalid JSON, unexpected shape, mismatched response or unsupported 304 |
-| `AbortError` | Caller cancelled the operation |
-| `TimeoutError` | Deadline reached |
-| `AuthError` | Login stage in `code` and sanitized reason in `detail` |
+| Class            | Meaning                                                                |
+| ---------------- | ---------------------------------------------------------------------- |
+| `HugoError`      | Invalid local configuration or input                                   |
+| `HttpError`      | HTTP status, optional provider code and rate metadata                  |
+| `RateLimitError` | HTTP 429, a subclass of HttpError                                      |
+| `NetworkError`   | Transport failure                                                      |
+| `ResponseError`  | Invalid JSON, unexpected shape, mismatched response or unsupported 304 |
+| `AbortError`     | Caller cancelled the operation                                         |
+| `TimeoutError`   | Deadline reached                                                       |
+| `AuthError`      | Login stage in `code` and sanitized reason in `detail`                 |
 
 `HttpError.code` is an allowlisted `ApiErrorCode`. For an `amounts` conflict, `toShare` can contain the remaining amount. Avoid logging raw bodies and provider messages.
 
@@ -33,14 +33,15 @@ Read `client.rateLimit` for the latest response or `error.rateLimit` for a faile
 Data GETs retry a 503 once after 250 ms or a supplied Retry-After delay up to one second. The timeout covers both attempts and the wait. The SDK sends unconditional requests and rejects an unexpected 304. A 429 returns immediately. Respect Retry-After before scheduling another call. For paginated reads, resume from the last successfully processed cursor.
 
 ```ts
-import { RateLimitError, type HugoSMP } from "@hmlabs-gaming/hsmp-sdk"
+import { RateLimitError, type HugoSMP } from "@hmlabs-gaming/hsmp-sdk";
 
 export async function status(sdk: HugoSMP, signal: AbortSignal) {
   try {
-    return await sdk.server.getStatus({ signal })
+    return await sdk.server.getStatus({ signal });
   } catch (error) {
-    if (error instanceof RateLimitError) return { retryAfterMs: error.rateLimit.retryAfterMs }
-    throw error
+    if (error instanceof RateLimitError)
+      return { retryAfterMs: error.rateLimit.retryAfterMs };
+    throw error;
   }
 }
 ```

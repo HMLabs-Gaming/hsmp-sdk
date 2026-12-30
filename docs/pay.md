@@ -11,19 +11,19 @@ Create `new HugoPay({ mode: "test", apiKey: payKey })` with a pay key. All amoun
 
 ## Methods
 
-| Method | Input | Result |
-| --- | --- | --- |
-| `getBalance()` | None | `Balance` with available `balance` and `held` |
-| `createPayment(data)` | `NewPayment` | `Payment` |
-| `findPayment(order)` | Site order number | `Payment` |
-| `getPayment(id)` | Payment ID | `Payment` |
-| `settlePayment(id, data?)` | ID, optional `{ back }` | Updated `Payment` |
-| `refundPayment(id)` | ID | Updated `Payment` |
-| `getPot(name)` | Pot name | `Pot` |
-| `payOutPot(name, data)` | `NewPotPayout` | `PotPayout` |
-| `settlePot(name, data)` | `Spread` | Updated `Pot` |
-| `refundPot(name)` | Pot name | Updated `Pot` |
-| `createPayout(data)` | `NewPayout` | `Payout` |
+| Method                     | Input                   | Result                                        |
+| -------------------------- | ----------------------- | --------------------------------------------- |
+| `getBalance()`             | None                    | `Balance` with available `balance` and `held` |
+| `createPayment(data)`      | `NewPayment`            | `Payment`                                     |
+| `findPayment(order)`       | Site order number       | `Payment`                                     |
+| `getPayment(id)`           | Payment ID              | `Payment`                                     |
+| `settlePayment(id, data?)` | ID, optional `{ back }` | Updated `Payment`                             |
+| `refundPayment(id)`        | ID                      | Updated `Payment`                             |
+| `getPot(name)`             | Pot name                | `Pot`                                         |
+| `payOutPot(name, data)`    | `NewPotPayout`          | `PotPayout`                                   |
+| `settlePot(name, data)`    | `Spread`                | Updated `Pot`                                 |
+| `refundPot(name)`          | Pot name                | Updated `Pot`                                 |
+| `createPayout(data)`       | `NewPayout`             | `Payout`                                      |
 
 ## Payment input
 
@@ -42,11 +42,11 @@ A pot reports the total, outstanding amount `to_share`, prior payouts, recipient
 ## Recovery
 
 ```ts
-import type { HugoPay } from "@hmlabs-gaming/hsmp-sdk"
+import type { HugoPay } from "@hmlabs-gaming/hsmp-sdk";
 
 export async function checkOrder(pay: HugoPay, order: string) {
-  const payment = await pay.findPayment(order)
-  return { id: payment.id, state: payment.state, amount: payment.amount }
+  const payment = await pay.findPayment(order);
+  return { id: payment.id, state: payment.state, amount: payment.amount };
 }
 ```
 

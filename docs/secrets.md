@@ -11,12 +11,12 @@ Use a server-side environment or secret manager. Keep secrets out of browser bun
 
 ## Credentials
 
-| Capability | Test environment variable | Required permission |
-| --- | --- | --- |
-| Data and connections | `HUGOSMP_TEST_READ_KEY` | read |
-| HugoAuth | `HUGOSMP_TEST_CLIENT_ID`, `HUGOSMP_TEST_CLIENT_SECRET` | OAuth client |
-| Payments | `HUGOSMP_TEST_PAY_KEY` | pay |
-| AFK tickets | `HUGOSMP_TEST_AFK_KEY` | afk |
+| Capability           | Test environment variable                              | Required permission |
+| -------------------- | ------------------------------------------------------ | ------------------- |
+| Data and connections | `HUGOSMP_TEST_READ_KEY`                                | read                |
+| HugoAuth             | `HUGOSMP_TEST_CLIENT_ID`, `HUGOSMP_TEST_CLIENT_SECRET` | OAuth client        |
+| Payments             | `HUGOSMP_TEST_PAY_KEY`                                 | pay                 |
+| AFK tickets          | `HUGOSMP_TEST_AFK_KEY`                                 | afk                 |
 
 These names are conventions. Use separate live variables and stores. A test API key starts with `hsmp_test_`, a live key with `hsmp_live_`. The key determines the environment. The SDK sends API keys as bearer tokens. HugoAuth uses the client credentials for the token exchange.
 

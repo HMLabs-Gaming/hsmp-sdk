@@ -14,9 +14,9 @@ Use a confidential client. Register the exact redirect URI for the site, includi
 `HugoAuthOptions` requires `clientId`, `clientSecret`, `redirectUri`, `mode` and an `AuthStore`. An optional `fetch` replaces the default transport. The following example illustrates a single-process store for local development.
 
 ```ts
-import { HugoAuth, type AuthTransaction } from "@hmlabs-gaming/hsmp-sdk"
+import { HugoAuth, type AuthTransaction } from "@hmlabs-gaming/hsmp-sdk";
 
-const pending = new Map<string, AuthTransaction>()
+const pending = new Map<string, AuthTransaction>();
 const auth = new HugoAuth({
   clientId: process.env.HUGOSMP_TEST_CLIENT_ID!,
   clientSecret: process.env.HUGOSMP_TEST_CLIENT_SECRET!,
@@ -24,22 +24,22 @@ const auth = new HugoAuth({
   mode: "test",
   store: {
     async save(session, tx) {
-      pending.set(session, tx)
+      pending.set(session, tx);
       setTimeout(() => {
-        if (pending.get(session) === tx) pending.delete(session)
-      }, 300_000).unref()
+        if (pending.get(session) === tx) pending.delete(session);
+      }, 300_000).unref();
     },
     async consume(session) {
-      const tx = pending.get(session)
-      pending.delete(session)
-      return tx
-    }
-  }
-})
+      const tx = pending.get(session);
+      pending.delete(session);
+      return tx;
+    },
+  },
+});
 
-export const start = (session: string) => auth.authorize(session)
+export const start = (session: string) => auth.authorize(session);
 export const finish = (session: string, request: Request) =>
-  auth.callback(session, request.url, request.signal)
+  auth.callback(session, request.url, request.signal);
 ```
 
 For multiple workers, use a shared store with expiring records and an atomic read-and-delete operation. `save` stores the pending state, nonce, PKCE verifier and expiry. `consume` returns the record once, or undefined. The SDK rejects expired records after five minutes.

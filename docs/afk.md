@@ -12,17 +12,25 @@ A ticket enables a real connection even in test mode. Use the [local tests](./te
 ## Create a ticket
 
 ```ts
-import type { HugoAFK, HugoClaims } from "@hmlabs-gaming/hsmp-sdk"
+import type { HugoAFK, HugoClaims } from "@hmlabs-gaming/hsmp-sdk";
 
-export async function ticketFor(client: HugoAFK, player: HugoClaims, signal: AbortSignal) {
-  if (player.edition !== "java" || player.afk !== true || player.exp * 1000 <= Date.now()) {
-    throw new Error("Current Java player consent required")
+export async function ticketFor(
+  client: HugoAFK,
+  player: HugoClaims,
+  signal: AbortSignal,
+) {
+  if (
+    player.edition !== "java" ||
+    player.afk !== true ||
+    player.exp * 1000 <= Date.now()
+  ) {
+    throw new Error("Current Java player consent required");
   }
-  const page = await client.listConnections({ signal })
-  if (!page.connections.some(row => row.sub === player.sub && row.afk)) {
-    throw new Error("Confirm the player's connection before continuing")
+  const page = await client.listConnections({ signal });
+  if (!page.connections.some((row) => row.sub === player.sub && row.afk)) {
+    throw new Error("Confirm the player's connection before continuing");
   }
-  return client.createTicket(player.sub, { signal })
+  return client.createTicket(player.sub, { signal });
 }
 ```
 
