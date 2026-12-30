@@ -1,0 +1,41 @@
+{
+  "name": "@hmlabs-gaming/hsmp-sdk",
+  "version": "0.3.0",
+  "description": "HugoSMP SDK von HMLabs — unofficial TypeScript client for Data, HugoAuth, HugoPay and HugoAFK",
+  "homepage": "https://github.com/HMLabs-Gaming/hsmp-sdk#readme",
+  "bugs": "https://github.com/HMLabs-Gaming/hsmp-sdk/issues",
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "license": "MIT",
+  "repository": "github:HMLabs-Gaming/hsmp-sdk",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "package:check": "node scripts/check-package.mjs",
+    "auth:check": "node --env-file-if-exists=.env.local scripts/auth-check.mjs",
+    "generate": "node scripts/generate.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --declaration --outDir dist --rootDir src src/index.ts --strict --module nodenext --target es2024 --types node"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
+  }
+}
